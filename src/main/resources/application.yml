@@ -42,3 +42,9 @@ app:
     secret: ${JWT_SECRET:duoara-dev-secret-key-change-in-production-at-least-32-bytes}
     access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
     refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  storage:
+    supabase:
+      url: ${SUPABASE_URL:}
+      service-role-key: ${SUPABASE_SERVICE_ROLE_KEY:}
+      bucket: ${SUPABASE_STORAGE_BUCKET:duoara-media}
+      signed-url-expires-seconds: ${SUPABASE_SIGNED_URL_EXPIRES_SECONDS:900}

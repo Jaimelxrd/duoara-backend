@@ -24,3 +24,9 @@ app:
     secret: duoara-test-secret-key-must-be-at-least-32-bytes-long
     access-expiration-ms: 900000
     refresh-expiration-ms: 604800000
+  storage:
+    supabase:
+      url: https://test.supabase.co
+      service-role-key: test-service-role-key
+      bucket: duoara-media-test
+      signed-url-expires-seconds: 900
