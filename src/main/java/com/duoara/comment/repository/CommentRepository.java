@@ -26,4 +26,6 @@ public interface CommentRepository extends JpaRepository<Comment, UUID> {
             countQuery = "SELECT COUNT(c) FROM Comment c WHERE c.memory.id = :memoryId"
     )
     Page<Comment> findAllByMemoryId(@Param("memoryId") UUID memoryId, Pageable pageable);
+
+    void deleteAllByMediaId(UUID mediaId);
 }

@@ -19,4 +19,6 @@ public interface FavoriteRepository extends JpaRepository<Favorite, UUID> {
             countQuery = "SELECT COUNT(f) FROM Favorite f WHERE f.user.id = :userId AND f.media.space.id = :spaceId"
     )
     Page<Favorite> findAllByUserIdAndSpaceId(@Param("userId") UUID userId, @Param("spaceId") UUID spaceId, Pageable pageable);
+
+    void deleteAllByMediaId(UUID mediaId);
 }
