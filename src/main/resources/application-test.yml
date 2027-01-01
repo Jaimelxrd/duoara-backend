@@ -20,3 +20,7 @@ spring:
 app:
   cors:
     allowed-origins: http://localhost:5173
+  jwt:
+    secret: duoara-test-secret-key-must-be-at-least-32-bytes-long
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000

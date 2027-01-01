@@ -30,6 +30,6 @@ class HealthControllerTest {
     @Test
     void shouldRejectUnauthenticatedRequestToProtectedEndpoint() throws Exception {
         mockMvc.perform(get("/api/v1/spaces"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 }
