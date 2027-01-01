@@ -15,4 +15,6 @@ public interface AlbumMediaRepository extends JpaRepository<AlbumMedia, UUID> {
 
     @Query("SELECT am FROM AlbumMedia am JOIN FETCH am.media m JOIN FETCH m.uploadedBy WHERE am.album.id = :albumId ORDER BY am.addedAt DESC")
     List<AlbumMedia> findAllByAlbumIdWithMedia(@Param("albumId") UUID albumId);
+
+    void deleteAllByMediaId(UUID mediaId);
 }

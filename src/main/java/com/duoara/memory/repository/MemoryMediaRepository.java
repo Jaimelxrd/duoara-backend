@@ -15,4 +15,6 @@ public interface MemoryMediaRepository extends JpaRepository<MemoryMedia, UUID> 
 
     @Query("SELECT mm FROM MemoryMedia mm JOIN FETCH mm.media m JOIN FETCH m.uploadedBy WHERE mm.memory.id = :memoryId ORDER BY mm.addedAt ASC")
     List<MemoryMedia> findAllByMemoryIdWithMedia(@Param("memoryId") UUID memoryId);
+
+    void deleteAllByMediaId(UUID mediaId);
 }

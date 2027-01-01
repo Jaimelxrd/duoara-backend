@@ -1,9 +1,14 @@
 package com.duoara.media.service;
 
+import com.duoara.album.repository.AlbumMediaRepository;
+import com.duoara.album.repository.AlbumRepository;
+import com.duoara.capsule.repository.CapsuleMediaRepository;
+import com.duoara.comment.repository.CommentRepository;
 import com.duoara.common.dto.PageResponse;
 import com.duoara.exception.BadRequestException;
 import com.duoara.exception.ForbiddenException;
 import com.duoara.exception.ResourceNotFoundException;
+import com.duoara.favorite.repository.FavoriteRepository;
 import com.duoara.media.dto.*;
 import com.duoara.media.entity.Media;
 import com.duoara.media.entity.MediaStatus;
@@ -11,6 +16,7 @@ import com.duoara.media.repository.MediaRepository;
 import com.duoara.media.storage.SignedDownloadUrl;
 import com.duoara.media.storage.SignedUploadUrl;
 import com.duoara.media.storage.StorageService;
+import com.duoara.memory.repository.MemoryMediaRepository;
 import com.duoara.security.SecurityUtils;
 import com.duoara.space.entity.Space;
 import com.duoara.space.entity.SpaceMember;
@@ -32,17 +38,35 @@ public class MediaService {
     private static final int DEFAULT_DOWNLOAD_TTL_SECONDS = 900;
 
     private final MediaRepository mediaRepository;
+    private final AlbumRepository albumRepository;
+    private final AlbumMediaRepository albumMediaRepository;
+    private final MemoryMediaRepository memoryMediaRepository;
+    private final CommentRepository commentRepository;
+    private final FavoriteRepository favoriteRepository;
+    private final CapsuleMediaRepository capsuleMediaRepository;
     private final SpaceAccessService spaceAccessService;
     private final StorageService storageService;
     private final UserRepository userRepository;
 
     public MediaService(
             MediaRepository mediaRepository,
+            AlbumRepository albumRepository,
+            AlbumMediaRepository albumMediaRepository,
+            MemoryMediaRepository memoryMediaRepository,
+            CommentRepository commentRepository,
+            FavoriteRepository favoriteRepository,
+            CapsuleMediaRepository capsuleMediaRepository,
             SpaceAccessService spaceAccessService,
             StorageService storageService,
             UserRepository userRepository
     ) {
         this.mediaRepository = mediaRepository;
+        this.albumRepository = albumRepository;
+        this.albumMediaRepository = albumMediaRepository;
+        this.memoryMediaRepository = memoryMediaRepository;
+        this.commentRepository = commentRepository;
+        this.favoriteRepository = favoriteRepository;
+        this.capsuleMediaRepository = capsuleMediaRepository;
         this.spaceAccessService = spaceAccessService;
         this.storageService = storageService;
         this.userRepository = userRepository;
@@ -162,6 +186,12 @@ public class MediaService {
         requireAuthorOrOwner(media, currentUserId, membership);
 
         storageService.deleteObject(media.getStorageKey());
+        albumRepository.clearCoverMedia(mediaId);
+        albumMediaRepository.deleteAllByMediaId(mediaId);
+        memoryMediaRepository.deleteAllByMediaId(mediaId);
+        commentRepository.deleteAllByMediaId(mediaId);
+        favoriteRepository.deleteAllByMediaId(mediaId);
+        capsuleMediaRepository.deleteAllByMediaId(mediaId);
         mediaRepository.delete(media);
     }
 
